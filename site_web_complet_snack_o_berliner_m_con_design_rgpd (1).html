@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'Berliner Mâcon | Kebab Berlinois Authentique — 26 Rue des Chantiers</title>
+    <meta name="description" content="O'Berliner Mâcon (4,9★ sur 200 avis) : L'authentique kebab à l'allemande au 26 Rue des Chantiers, 71000 Mâcon. Sur place, Click & Collect / Drive et livraison. Appelez le 03 85 38 24 55.">
+
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0F0F11',
+                        anthracite: '#18181B',
+                        cardDark: '#1F1F23',
+                        mustard: '#F59E0B',
+                        mustardHover: '#D97706',
+                        spice: '#DC2626',
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Typographies Google Fonts : Oswald & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles personnalisés complets -->
+    <style>
+        :root {
+            --bg-charcoal: #0F0F11;
+            --bg-anthracite: #18181B;
+            --bg-card: #1F1F23;
+            --accent-mustard: #F59E0B;
+            --accent-spice: #DC2626;
+        }
+
+        body {
+            background-color: var(--bg-charcoal);
+            color: #F4F4F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Effet néon enseigne O'Berliner */
+        .neon-sign {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.35), inset 0 0 12px rgba(245, 158, 11, 0.2);
+            text-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+        }
+
+        /* Motif subtil arrière-plan Hero */
+        .hero-pattern {
+            background-color: #0F0F11;
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(220, 38, 38, 0.10) 0%, transparent 45%);
+        }
+
+        /* Barre de défilement élégante */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+
+        /* Transitions cartes */
+        .menu-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-zinc-100 antialiased selection:bg-mustard selection:text-charcoal">
+
+    <!-- ==================== BARRE D'INFO RAPIDE SUPÉRIEURE ==================== -->
+    <div class="bg-anthracite border-b border-white/10 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-4 text-zinc-300">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-mustard"></i>
+                    <span>26 Rue des Chantiers, 71000 Mâcon</span>
+                </span>
+                <span class="hidden sm:inline text-white/20">|</span>
+                <a href="tel:+33385382455" class="flex items-center gap-1.5 font-semibold text-white hover:text-mustard transition-colors">
+                    <i class="fa-solid fa-phone text-mustard"></i>
+                    <span>03 85 38 24 55</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Vérification horaires...</span>
+                </span>
+                <span class="hidden md:inline-flex items-center gap-1 text-mustard font-bold">
+                    <i class="fa-solid fa-star"></i> 4,9/5 (200 avis Google)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVIGATION PRINCIPALE ==================== -->
+    <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo Enseigne O'Berliner -->
+            <a href="#accueil" class="flex items-center gap-3 group">
+                <div class="px-3.5 py-1.5 rounded-xl bg-anthracite border-2 border-mustard neon-sign transition-transform group-hover:scale-105">
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-wider text-mustard">• O'BERLINER •</span>
+                </div>
+                <div class="hidden xl:block leading-tight">
+                    <span class="block text-[11px] uppercase tracking-widest text-zinc-400 font-semibold">Kebab Berlinois</span>
+                    <span class="block text-xs text-white font-bold">Mâcon Centre</span>
+                </div>
+            </a>
+
+            <!-- Liens Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-zinc-300">
+                <a href="#accueil" class="hover:text-mustard transition-colors">Accueil</a>
+                <a href="#carte" class="hover:text-mustard transition-colors">La Carte & Tarifs</a>
+                <a href="#concept" class="hover:text-mustard transition-colors">L'Esprit Berlinois</a>
+                <a href="#avis" class="hover:text-mustard transition-colors">Avis (4,9★)</a>
+                <a href="#contact" class="hover:text-mustard transition-colors">Horaires & Accès</a>
+            </nav>
+
+            <!-- Boutons d'action -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <a href="tel:+33385382455" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-anthracite hover:bg-white/10 border border-white/15 text-sm font-bold text-white transition-colors">
+                    <i class="fa-solid fa-phone text-mustard"></i>
+                    <span>03 85 38 24 55</span>
+                </a>
+
+                <button type="button" onclick="toggleCart(true)" class="relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-sm transition-all shadow-lg shadow-mustard/25">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span class="hidden sm:inline">Click & Collect</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-charcoal text-mustard text-xs font-extrabold">0</span>
+                </button>
+
+                <!-- Bouton Menu Mobile -->
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-anthracite border border-white/15 text-zinc-200 hover:text-mustard">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-anthracite border-b border-white/10 px-4 pt-3 pb-5 space-y-2.5">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-zinc-200">Accueil</a>
+            <a href="#carte" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-zinc-200">La Carte & Tarifs</a>
+            <a href="#concept" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-zinc-200">L'Esprit Berlinois</a>
+            <a href="#avis" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-zinc-200">Avis Google (4,9★)</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-zinc-200">Horaires & Accès</a>
+            <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
+                <a href="tel:+33385382455" class="w-full py-2.5 rounded-xl bg-charcoal border border-white/15 text-center text-sm font-bold text-mustard">
+                    <i class="fa-solid fa-phone mr-2"></i>Appeler : 03 85 38 24 55
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION HÉRO ==================== -->
+    <section id="accueil" class="hero-pattern relative pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Colonne Texte -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-anthracite border border-mustard/30 text-xs font-bold text-mustard">
+                        <i class="fa-solid fa-fire text-spice"></i>
+                        <span>N°1 DU KEBAB BERLINOIS À MÂCON • 4,9/5 (200 AVIS)</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.08]">
+                        L'Authentique <span class="text-mustard">Berliner Kebab</span> au cœur de Mâcon
+                    </h1>
+
+                    <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Pain croustillant toasté, viande marinée savoureuse, légumes frais grillés à la plancha, fromage feta émietté, menthe fraîche et sauces maison. Dégustez sur place, au drive Click & Collect ou en livraison sans contact.
+                    </p>
+
+                    <!-- Boutons principaux -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#carte" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-base transition-all duration-200 shadow-xl shadow-mustard/25 flex items-center justify-center gap-2">
+                            <span>Voir la carte & Commander</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="tel:+33385382455" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-anthracite hover:bg-white/10 text-white border border-white/15 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-phone text-mustard"></i>
+                            <span>03 85 38 24 55</span>
+                        </a>
+                        <button type="button" onclick="openLegalModal('confidentialite')" class="w-full sm:w-auto px-5 py-4 rounded-xl bg-charcoal/80 hover:bg-white/5 text-zinc-300 hover:text-mustard border border-white/10 font-medium text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-mustard"></i>
+                            <span>Confidentialité & RGPD</span>
+                        </button>
+                    </div>
+
+                    <!-- Indicateurs rapides -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 max-w-xl mx-auto lg:mx-0">
+                        <div class="p-3.5 rounded-2xl bg-anthracite/90 border border-white/10 text-center lg:text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-mustard">4,9 ★</div>
+                            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">200 avis vérifiés</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-anthracite/90 border border-white/10 text-center lg:text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">10–20 €</div>
+                            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Formules généreuses</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-anthracite/90 border border-white/10 text-center lg:text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">100%</div>
+                            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Légumes frais grillés</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Carte Visuelle Signature -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-anthracite border border-white/15 p-6 sm:p-8 shadow-2xl">
+                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-spice text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
+                            Best-Seller Mâcon
+                        </div>
+
+                        <!-- Illustration SVG stylisée Berliner -->
+                        <div class="rounded-2xl bg-gradient-to-br from-charcoal via-cardDark to-charcoal border border-mustard/25 p-6 mb-6 flex flex-col items-center text-center">
+                            <svg class="w-36 h-32 mb-3 drop-shadow-[0_10px_20px_rgba(245,158,11,0.25)]" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- Pain supérieur doré -->
+                                <path d="M25 85C25 45 60 22 100 22C140 22 175 45 175 85H25Z" fill="#D97706"/>
+                                <path d="M32 82C32 48 63 28 100 28C137 28 168 48 168 82H32Z" fill="#F59E0B"/>
+                                <!-- Graines de sésame & nigelle -->
+                                <ellipse cx="75" cy="48" rx="4" ry="2" transform="rotate(-15 75 48)" fill="#FEF3C7"/>
+                                <ellipse cx="102" cy="42" rx="4" ry="2" fill="#18181B"/>
+                                <ellipse cx="128" cy="50" rx="4" ry="2" transform="rotate(18 128 50)" fill="#FEF3C7"/>
+                                <ellipse cx="88" cy="62" rx="4" ry="2" transform="rotate(10 88 62)" fill="#18181B"/>
+                                <ellipse cx="116" cy="64" rx="4" ry="2" transform="rotate(-12 116 64)" fill="#FEF3C7"/>
+                                <!-- Garniture fraîche : salade, chou rouge, légumes grillés, feta -->
+                                <path d="M20 90C35 80 50 98 65 88C80 78 95 98 110 88C125 78 140 98 155 88C168 80 178 90 182 94" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/>
+                                <path d="M26 101C45 94 65 108 85 100C105 92 125 108 145 100C160 94 170 102 176 104" stroke="#A855F7" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Viande grillée -->
+                                <rect x="28" y="106" width="144" height="14" rx="7" fill="#7C2D12"/>
+                                <rect x="36" y="109" width="128" height="6" rx="3" fill="#9A3412"/>
+                                <!-- Dés de Feta -->
+                                <rect x="52" y="92" width="10" height="10" rx="2" fill="#FFFFFF"/>
+                                <rect x="96" y="90" width="11" height="11" rx="2" fill="#FFFFFF"/>
+                                <rect x="138" y="93" width="10" height="10" rx="2" fill="#FFFFFF"/>
+                                <!-- Pain inférieur -->
+                                <path d="M28 122H172C172 135 156 142 100 142C44 142 28 135 28 122Z" fill="#B45309"/>
+                            </svg>
+                            <span class="text-xs font-bold uppercase tracking-widest text-mustard">Recette Authentique</span>
+                            <h2 class="font-display text-2xl font-bold uppercase text-white mt-0.5">Le Berliner Signature</h2>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-zinc-300 mb-6">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-mustard"></i>
+                                <span>Viande kebab grillée à la broche & épices berlinoises</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-mustard"></i>
+                                <span>Aubergines, courgettes & poivrons grillés minute</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-mustard"></i>
+                                <span>Chou rouge croquant, fromage feta, menthe & citron</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check text-mustard"></i>
+                                <span>3 sauces maison au choix (Blanche herbacée, Ail, Épicée)</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+                            <div>
+                                <span class="block text-xs text-zinc-400">Seul 9,00 € • En Menu</span>
+                                <span class="font-display text-2xl font-bold text-mustard">11,50 €</span>
+                            </div>
+                            <button type="button" onclick="addToCart('berliner-sig-menu')" class="px-5 py-3 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-sm transition-all flex items-center gap-2 shadow-lg shadow-mustard/20">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Ajouter le Menu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BANDEAU SERVICES OFFICIELS ==================== -->
+    <section class="bg-anthracite border-b border-white/10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-3.5 p-3 rounded-2xl bg-charcoal/70 border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-mustard/15 text-mustard flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-utensils text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-white text-base">Repas sur place</h3>
+                        <p class="text-xs text-zinc-400">Accueil chaleureux au 26 Rue des Chantiers</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-3.5 p-3 rounded-2xl bg-charcoal/70 border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-mustard/15 text-mustard flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-car-side text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-white text-base">Service de Drive / Click & Collect</h3>
+                        <p class="text-xs text-zinc-400">Préparez votre panier et appelez le 03 85 38 24 55</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-3.5 p-3 rounded-2xl bg-charcoal/70 border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-mustard/15 text-mustard flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-motorcycle text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-white text-base">Livraison sans contact</h3>
+                        <p class="text-xs text-zinc-400">Disponible sur Mâcon via Uber Eats</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION LA CARTE & TARIFS ==================== -->
+    <section id="carte" class="py-20 bg-charcoal border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-mustard font-bold uppercase tracking-widest text-xs">Généreux, Frais & Savoureux</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">La Carte O'Berliner Mâcon</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Tous nos sandwichs sont disponibles <strong class="text-white">Seuls</strong> ou en <strong class="text-mustard">Menu (+2,50 € avec frites croustillantes & boisson 33cl)</strong>.
+                </p>
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div id="menu-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button type="button" data-filter="all" onclick="filterMenu('all')" class="filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard text-charcoal transition-all">
+                    Toute la carte
+                </button>
+                <button type="button" data-filter="berliners" onclick="filterMenu('berliners')" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all">
+                    Les Berliners
+                </button>
+                <button type="button" data-filter="sandwichs" onclick="filterMenu('sandwichs')" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all">
+                    Sandwichs & Galettes
+                </button>
+                <button type="button" data-filter="assiettes" onclick="filterMenu('assiettes')" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all">
+                    Assiettes & Salades
+                </button>
+                <button type="button" data-filter="sides" onclick="filterMenu('sides')" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all">
+                    Frites & Tex-Mex
+                </button>
+                <button type="button" data-filter="boissons" onclick="filterMenu('boissons')" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all">
+                    Boissons (3,00 €)
+                </button>
+            </div>
+
+            <!-- Grille des produits (générée dynamiquement) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION L'ESPRIT BERLINOIS ==================== -->
+    <section id="concept" class="py-20 bg-anthracite border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-mustard font-bold uppercase tracking-widest text-xs">Notre Savoir-Faire</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Pourquoi le Berliner de Mâcon fait la différence ?</h2>
+                    <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                        Inspiré des meilleures adresses street-food de Berlin-Kreuzberg, <strong class="text-white">O'Berliner</strong> revisite le kebab traditionnel avec une exigence artisanale : des légumes frais grillés chaque jour à la plancha, un équilibre parfait entre croquant, fraîcheur herbacée et générosité.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
+                            <i class="fa-solid fa-seedling text-mustard text-xl mb-2"></i>
+                            <h3 class="font-display text-lg font-bold uppercase text-white">Légumes Grillés Frais</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Courgettes, aubergines, carottes, poivrons et oignons rouges dorés sur place.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
+                            <i class="fa-solid fa-cheese text-mustard text-xl mb-2"></i>
+                            <h3 class="font-display text-lg font-bold uppercase text-white">Feta & Menthe Fraîche</h3>
+                            <p class="text-xs text-zinc-400 mt-1">La touche finale authentique avec un filet de citron jaune pressé.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
+                            <i class="fa-solid fa-bread-slice text-mustard text-xl mb-2"></i>
+                            <h3 class="font-display text-lg font-bold uppercase text-white">Pain Artisanal Toasté</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Croustillant à l'extérieur et moelleux à cœur, parsemé de sésame et nigelle.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
+                            <i class="fa-solid fa-bowl-food text-mustard text-xl mb-2"></i>
+                            <h3 class="font-display text-lg font-bold uppercase text-white">Sauces Maison</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Sauce blanche aux herbes, ail doux, épicée maison et classiques.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Réputation Google 4,9/5 -->
+                <div id="avis" class="lg:col-span-6 space-y-5">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-charcoal border border-mustard/30 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+                            <div>
+                                <div class="flex items-center gap-2 text-mustard text-xl">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <span class="font-display text-3xl font-bold text-white ml-1">4,9 / 5</span>
+                                </div>
+                                <p class="text-xs text-zinc-400 mt-1">Basé sur <strong class="text-white">200 avis clients Google</strong> à Mâcon</p>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=O'Berliner+26+Rue+des+Chantiers+71000+Macon" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-anthracite hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition-colors">
+                                Voir sur Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-mustard"></i>
+                            </a>
+                        </div>
+
+                        <div class="space-y-4 pt-6">
+                            <div class="p-4 rounded-2xl bg-anthracite border border-white/5">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-sm text-white">Mehdi R.</span>
+                                    <span class="text-xs text-mustard">★★★★★</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-300 italic">« Meilleur kebab de Mâcon sans hésitation ! Les légumes grillés, la feta et la menthe changent tout. Accueil ultra sympa rue des Chantiers. »</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-anthracite border border-white/5">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-sm text-white">Camille L.</span>
+                                    <span class="text-xs text-mustard">★★★★★</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-300 italic">« Le Berliner Signature et L'Everest sont incroyables. C'est frais, généreux, propre et servi rapidement. Je recommande à 100 %. »</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-anthracite border border-white/5">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-sm text-white">Thomas B.</span>
+                                    <span class="text-xs text-mustard">★★★★★</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-300 italic">« Une vraie pépite à Mâcon ! Pain croustillant, viande bien assaisonnée, frites chaudes et équipe au top. »</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION HORAIRES, ACCÈS & CONTACT ==================== -->
+    <section id="contact" class="py-20 bg-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Colonne Horaires & Coordonnées Officielles -->
+                <div class="lg:col-span-6">
+                    <div class="bg-anthracite border border-white/10 rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between space-y-6">
+                        <div>
+                            <span class="text-mustard font-bold tracking-widest uppercase text-xs">Infos Pratiques</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-1 mb-4">Horaires & Adresse à Mâcon</h3>
+
+                            <div class="p-4 rounded-2xl bg-charcoal border border-white/10 space-y-3 mb-6">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-location-dot text-mustard text-lg mt-0.5"></i>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">26 Rue des Chantiers, 71000 Mâcon</p>
+                                        <p class="text-xs text-zinc-400">Centre-ville de Mâcon • Accès rapide & stationnement à proximité</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-phone text-mustard text-lg"></i>
+                                    <div>
+                                        <a href="tel:+33385382455" class="font-bold text-mustard hover:underline text-base">03 85 38 24 55</a>
+                                        <span class="text-xs text-zinc-400 block">Commandes par téléphone & renseignements</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tableau des horaires officiels -->
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Lundi</span>
+                                    <span class="font-bold text-spice">Fermé</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Mardi</span>
+                                    <span class="text-white font-medium">11h30 – 14h00 • 18h00 – 22h30</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Mercredi</span>
+                                    <span class="text-white font-medium">11h30 – 14h00 • 18h00 – 22h30</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Jeudi</span>
+                                    <span class="text-white font-medium">11h30 – 14h00 • 18h00 – 22h30</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Vendredi</span>
+                                    <span class="text-white font-medium">11h30 – 14h00 • 18h00 – 23h30</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Samedi</span>
+                                    <span class="text-white font-medium">11h30 – 14h30 • 18h00 – 23h30</span>
+                                </div>
+                                <div class="flex justify-between py-2 px-3 rounded-xl bg-charcoal/60 border border-white/5">
+                                    <span class="font-semibold text-zinc-300">Dimanche</span>
+                                    <span class="text-white font-medium">18h00 – 22h30</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <a href="https://www.google.com/maps/search/?api=1&query=26+Rue+des+Chantiers+71000+Macon" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Itinéraire Google Maps</span>
+                            </a>
+                            <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-charcoal hover:bg-white/10 text-white border border-white/15 font-bold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bag-shopping text-emerald-400"></i>
+                                <span>Commander sur Uber Eats</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Formulaire Contact / Commande Groupe -->
+                <div class="lg:col-span-6">
+                    <div class="bg-anthracite border border-white/10 rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between">
+                        <div>
+                            <span class="text-spice font-bold tracking-widest uppercase text-xs">Une question ? Un événement ?</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-1 mb-2">Contact & Commandes Groupées</h3>
+                            <p class="text-zinc-400 text-sm mb-6">
+                                Pour toute question sur nos produits, les allergènes ou une commande de groupe à Mâcon, appelez-nous au <a href="tel:+33385382455" class="text-mustard font-semibold hover:underline">03 85 38 24 55</a> ou envoyez un message ci-dessous. Seules les informations strictement nécessaires au traitement de votre demande sont collectées.
+                            </p>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="contact-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">Prénom ou Nom (ou pseudo) *</label>
+                                        <input id="contact-name" type="text" required maxlength="80" placeholder="Ex: Julien D." class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-mustard transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="contact-reply" class="block text-xs font-semibold text-zinc-300 mb-1.5">Moyen de réponse souhaité (tél. ou e-mail) *</label>
+                                        <input id="contact-reply" type="text" required maxlength="120" placeholder="06 00 00 00 00 ou contact@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-mustard transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-topic" class="block text-xs font-semibold text-zinc-300 mb-1.5">Objet de la demande</label>
+                                    <select id="contact-topic" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-mustard transition-colors">
+                                        <option>Commande Groupe / Entreprise à Mâcon</option>
+                                        <option>Renseignement Menu / Allergènes</option>
+                                        <option>Avis / Suggestion</option>
+                                        <option>Exercice de mes droits RGPD</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="contact-message" class="block text-xs font-semibold text-zinc-300 mb-1.5">Votre Message *</label>
+                                    <textarea id="contact-message" rows="4" required maxlength="1500" placeholder="Précisez votre demande (sans renseigner de données sensibles)..." class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-mustard transition-colors"></textarea>
+                                </div>
+
+                                <!-- Consentement explicite RGPD non coché par défaut -->
+                                <div class="p-3.5 rounded-xl bg-charcoal/80 border border-white/10">
+                                    <label class="flex items-start gap-3 cursor-pointer text-xs text-zinc-300 leading-relaxed">
+                                        <input id="contact-rgpd-consent" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-white/20 bg-anthracite text-mustard focus:ring-mustard cursor-pointer shrink-0">
+                                        <span>
+                                            J'accepte que les informations saisies soient utilisées uniquement par <strong>O'Berliner Mâcon</strong> pour répondre à ma demande, conformément à la <button type="button" onclick="openLegalModal('confidentialite')" class="text-mustard underline hover:text-mustardHover font-semibold">Politique de confidentialité</button>. Aucune revente ni prospection commerciale non sollicitée.
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-mustard/20">
+                                    Envoyer le message
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Message de confirmation formulaire -->
+                        <div id="contact-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-lg"></i>
+                            <span>Merci ! Votre demande a bien été prise en compte dans le respect du RGPD par l'équipe O'Berliner Mâcon.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIED DE PAGE (FOOTER) ==================== -->
+    <footer class="bg-[#0B0B0B] border-t border-white/10 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="inline-block px-3.5 py-1.5 rounded-xl bg-charcoal border-2 border-mustard neon-sign">
+                        <span class="font-display font-bold text-xl tracking-wider text-mustard">• O'BERLINER •</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-md leading-relaxed">
+                        L'authentique kebab à l'allemande à Mâcon. Viande kebab grillée, légumes frais grillés à la plancha, chou rouge, feta et sauces maison. Sur place, service de drive et livraison sans contact.
+                    </p>
+                    <div class="text-sm text-zinc-300 space-y-1">
+                        <p><i class="fa-solid fa-location-dot text-mustard mr-2"></i>26 Rue des Chantiers, 71000 Mâcon, France</p>
+                        <p><i class="fa-solid fa-phone text-mustard mr-2"></i><a href="tel:+33385382455" class="hover:text-mustard font-semibold">03 85 38 24 55</a></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#accueil" class="hover:text-mustard transition-colors">Accueil</a></li>
+                        <li><a href="#carte" class="hover:text-mustard transition-colors">La Carte & Tarifs</a></li>
+                        <li><a href="#concept" class="hover:text-mustard transition-colors">L'Esprit Berlinois</a></li>
+                        <li><a href="#avis" class="hover:text-mustard transition-colors">Avis Google (4,9 ★)</a></li>
+                        <li><a href="#contact" class="hover:text-mustard transition-colors">Horaires & Accès</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider mb-4">Commander & RGPD</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><button type="button" onclick="toggleCart(true)" class="hover:text-mustard transition-colors text-left">Click & Collect / Drive</button></li>
+                        <li><a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" class="hover:text-mustard transition-colors">Livraison Uber Eats</a></li>
+                        <li><a href="https://www.google.com/maps/search/?api=1&query=26+Rue+des+Chantiers+71000+Macon" target="_blank" rel="noopener noreferrer" class="hover:text-mustard transition-colors">Itinéraire Google Maps</a></li>
+                        <li><button type="button" onclick="openLegalModal('mentions')" class="hover:text-mustard transition-colors text-left">Mentions légales</button></li>
+                        <li><button type="button" onclick="openLegalModal('confidentialite')" class="hover:text-mustard transition-colors text-left">Politique de confidentialité (RGPD)</button></li>
+                        <li><button type="button" onclick="openCookieBanner()" class="text-mustard hover:underline font-semibold transition-colors text-left">Gérer mes cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+                <p>© 2026 O'Berliner Mâcon — 26 Rue des Chantiers, 71000 Mâcon. Tous droits réservés.</p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <button type="button" onclick="openLegalModal('mentions')" class="hover:text-zinc-300 underline">Mentions légales</button>
+                    <button type="button" onclick="openLegalModal('confidentialite')" class="hover:text-zinc-300 underline">Confidentialité & Mentions légales</button>
+                    <button type="button" onclick="openCookieBanner()" class="text-mustard hover:underline font-semibold">Gérer mes cookies</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TIROIR PANIER CLICK & COLLECT ==================== -->
+    <div id="cart-drawer-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
+    <aside id="cart-drawer" aria-label="Panier Click & Collect" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-anthracite border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- En-tête Panier -->
+        <div class="p-5 bg-charcoal border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-mustard text-xl"></i>
+                <div>
+                    <h3 class="font-display text-xl font-bold uppercase text-white">Votre Panier Drive</h3>
+                    <p class="text-[11px] text-zinc-400">Retrait au 26 Rue des Chantiers, 71000 Mâcon</p>
+                </div>
+            </div>
+            <button type="button" onclick="toggleCart(false)" aria-label="Fermer le panier" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Contenu défilant -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-5">
+            <!-- Liste des articles -->
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <!-- Options de commande -->
+            <div id="cart-options" class="hidden space-y-4 pt-4 border-t border-white/10">
+                <div>
+                    <label for="cart-sauce" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Sauce offerte au choix</label>
+                    <select id="cart-sauce" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm focus:outline-none focus:border-mustard">
+                        <option value="Blanche maison (herbes)">Blanche maison (herbes)</option>
+                        <option value="Algérienne">Algérienne</option>
+                        <option value="Samouraï">Samouraï</option>
+                        <option value="Biggy">Biggy</option>
+                        <option value="Harissa">Harissa</option>
+                        <option value="Ketchup">Ketchup</option>
+                        <option value="Mayonnaise">Mayonnaise</option>
+                        <option value="Sans sauce">Sans sauce</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cart-mode" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Mode de consommation</label>
+                    <select id="cart-mode" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm focus:outline-none focus:border-mustard">
+                        <option value="Click & Collect / Drive (À emporter)">Click & Collect / Drive (À emporter)</option>
+                        <option value="Sur place (26 Rue des Chantiers)">Sur place (26 Rue des Chantiers)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cart-pickup-time" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Créneau souhaité</label>
+                    <select id="cart-pickup-time" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm focus:outline-none focus:border-mustard">
+                        <option value="Dès que possible (~15-20 min)">Dès que possible (~15-20 min)</option>
+                        <option value="Dans 30 minutes">Dans 30 minutes</option>
+                        <option value="Dans 45 minutes">Dans 45 minutes</option>
+                        <option value="Ce midi (12h30)">Ce midi (12h30)</option>
+                        <option value="Ce soir (19h30)">Ce soir (19h30)</option>
+                        <option value="Ce soir (21h00)">Ce soir (21h00)</option>
+                    </select>
+                </div>
+
+                <!-- Minimisation RGPD : repère de retrait facultatif -->
+                <div class="p-3.5 rounded-xl bg-charcoal/80 border border-white/10 space-y-2">
+                    <label for="cart-pickup-ref" class="block text-xs font-bold text-zinc-200">
+                        Prénom ou repère de retrait (optionnel — minimisation RGPD)
+                    </label>
+                    <input id="cart-pickup-ref" type="text" maxlength="40" placeholder="Ex: Marc (facultatif)" class="w-full px-3 py-2 rounded-lg bg-anthracite border border-white/10 text-white text-xs focus:outline-none focus:border-mustard">
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">
+                        Aucune donnée personnelle obligatoire n'est exigée : votre numéro de ticket suffit pour le retrait au 26 Rue des Chantiers, 71000 Mâcon.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Confirmation de commande avec ticket récapitulatif -->
+            <div id="order-confirmation" class="hidden p-5 rounded-2xl bg-charcoal border border-emerald-500/40 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-check text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Ticket Prêt</span>
+                        <h4 class="font-display text-xl font-bold text-white">Commande <span id="order-number" class="text-mustard">#BER-000</span></h4>
+                    </div>
+                </div>
+
+                <div id="order-receipt-details" class="text-xs text-zinc-300 space-y-1.5 bg-anthracite p-3.5 rounded-xl border border-white/10"></div>
+
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                    Cliquez ci-dessous pour transmettre directement votre commande par téléphone à l'équipe <strong class="text-white">O'Berliner Mâcon</strong> :
+                </p>
+
+                <a href="tel:+33385382455" class="w-full py-3.5 px-4 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-mustard/20">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Appeler le 03 85 38 24 55</span>
+                </a>
+
+                <button type="button" onclick="resetOrderConfirmation()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold">
+                    Nouvelle commande
+                </button>
+            </div>
+        </div>
+
+        <!-- Pied du panier -->
+        <div id="cart-footer" class="hidden p-5 bg-charcoal border-t border-white/10 space-y-3">
+            <div class="flex items-center justify-between text-base font-bold">
+                <span class="text-zinc-300">Total estimé</span>
+                <span id="cart-total-price" class="font-display text-2xl text-mustard">0,00 €</span>
+            </div>
+            <button type="button" onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-mustard/25">
+                Générer mon ticket Click & Collect
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== BANDEAU & MODALE COOKIES RGPD ==================== -->
+    <div id="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-banner-title" class="fixed bottom-4 left-4 right-4 z-50 hidden">
+        <div class="max-w-5xl mx-auto bg-anthracite/95 backdrop-blur-md border border-mustard/40 rounded-2xl p-5 sm:p-6 shadow-2xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="space-y-1.5 max-w-2xl">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-cookie-bite text-mustard text-lg"></i>
+                        <h3 id="cookie-banner-title" class="font-display text-lg font-bold uppercase text-white tracking-wide">Gestion des cookies & traceurs (RGPD)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                        Chez <strong>O'Berliner Mâcon</strong>, les traceurs strictement nécessaires assurent le bon fonctionnement du site et de votre panier Click & Collect. Les traceurs non essentiels (mesure d'audience ou services tiers) sont désactivés par défaut et soumis à votre consentement, modifiable à tout moment. Consultez notre <button type="button" onclick="openLegalModal('confidentialite')" class="text-mustard underline hover:text-mustardHover font-semibold">Politique de confidentialité</button>.
+                    </p>
+                </div>
+
+                <!-- Boutons de même niveau visuel conformément aux recommandations CNIL -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="refuseAllCookies()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-white/10 text-white border border-white/25 font-bold text-xs sm:text-sm transition-colors">
+                        Refuser tout
+                    </button>
+                    <button type="button" onclick="toggleCookiePreferencesModal(true)" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-white/10 text-white border border-white/25 font-bold text-xs sm:text-sm transition-colors">
+                        Personnaliser
+                    </button>
+                    <button type="button" onclick="acceptAllCookies()" class="px-5 py-2.5 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-mustard/20">
+                        Accepter tout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Personnalisation Granulaire des Cookies -->
+    <div id="cookie-preferences-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-anthracite border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-mustard">Consentement Granulaire</span>
+                    <h3 id="cookie-modal-title" class="font-display text-2xl font-bold uppercase text-white mt-0.5">Personnaliser mes cookies</h3>
+                </div>
+                <button type="button" onclick="toggleCookiePreferencesModal(false)" aria-label="Fermer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="p-4 rounded-2xl bg-charcoal border border-white/10 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="font-bold text-white">1. Cookies strictement nécessaires</p>
+                        <p class="text-xs text-zinc-400 mt-1">Indispensables au panier Click & Collect, à la sécurité et à l'enregistrement de vos choix RGPD. Ils ne nécessitent pas de consentement préalable.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold shrink-0">Toujours actif</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-charcoal border border-white/10 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="font-bold text-white">2. Mesure d'audience statistique</p>
+                        <p class="text-xs text-zinc-400 mt-1">Nous aide à comprendre la fréquentation des pages pour améliorer la carte et le service à Mâcon, sans suivi publicitaire cross-site.</p>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer shrink-0 pt-0.5">
+                        <input id="pref-analytics" type="checkbox" class="h-5 w-5 rounded border-white/20 bg-anthracite text-mustard focus:ring-mustard cursor-pointer">
+                    </label>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-charcoal border border-white/10 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="font-bold text-white">3. Contenus externes & services tiers</p>
+                        <p class="text-xs text-zinc-400 mt-1">Active les ressources multimédias et services tiers optionnels susceptibles de déposer des traceurs externes après votre accord.</p>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer shrink-0 pt-0.5">
+                        <input id="pref-external" type="checkbox" class="h-5 w-5 rounded border-white/20 bg-anthracite text-mustard focus:ring-mustard cursor-pointer">
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-white/10">
+                <button type="button" onclick="refuseAllCookies()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-charcoal hover:bg-white/10 text-zinc-200 border border-white/15 font-bold text-xs sm:text-sm transition-colors">
+                    Tout refuser
+                </button>
+                <button type="button" onclick="saveCustomCookiePreferences()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-mustard/20">
+                    Enregistrer mes choix
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE MENTIONS LÉGALES & CONFIDENTIALITÉ RGPD ==================== -->
+    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-anthracite border border-white/15 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-white/10 bg-charcoal flex items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="tab-confidentialite" onclick="switchLegalTab('confidentialite')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-mustard text-charcoal">
+                        Politique de Confidentialité (RGPD)
+                    </button>
+                    <button type="button" id="tab-mentions" onclick="switchLegalTab('mentions')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-anthracite text-zinc-300 hover:text-white border border-white/10">
+                        Mentions Légales
+                    </button>
+                </div>
+                <button type="button" onclick="closeLegalModal()" aria-label="Fermer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="legal-content" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-zinc-300 leading-relaxed"></div>
+
+            <div class="p-4 sm:px-8 border-t border-white/10 bg-charcoal flex flex-wrap items-center justify-between gap-3 text-xs">
+                <button type="button" onclick="closeLegalModal(); openCookieBanner();" class="text-mustard hover:underline font-bold">
+                    Gérer mes cookies
+                </button>
+                <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="fixed top-24 right-4 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-anthracite border border-mustard/50 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+        <i class="fa-solid fa-circle-check text-mustard"></i>
+        <span id="toast-message">Article ajouté au panier</span>
+    </div>
+
+    <!-- ==================== SCRIPT JAVASCRIPT COMPLET ==================== -->
+    <script>
+        // ==================== DONNÉES DE LA CARTE OFFICIELLE O'BERLINER MÂCON ====================
+        const MENU_ITEMS = [
+            // Les Berliners
+            {
+                id: 'berliner-sig',
+                menuId: 'berliner-sig-menu',
+                category: 'berliners',
+                badge: 'Signature ★',
+                name: 'Le Berliner Signature',
+                description: 'Pain berlinois toasté, viande kebab marinée, légumes frais grillés (courgettes, aubergines, poivrons), feta, menthe fraîche, citron & sauces maison.',
+                priceSingle: 9.00,
+                priceMenu: 11.50
+            },
+            {
+                id: 'mini-berliner',
+                menuId: 'mini-berliner-menu',
+                category: 'berliners',
+                badge: 'Format Léger',
+                name: 'Le Mini Berliner',
+                description: 'Toute la fraîcheur de notre recette Berliner avec ses légumes grillés, feta, menthe et viande kebab dans un format plus léger.',
+                priceSingle: 7.50,
+                priceMenu: 10.00
+            },
+            {
+                id: 'everest',
+                menuId: 'everest-menu',
+                category: 'berliners',
+                badge: 'Gourmand 🔥',
+                name: "L'Everest",
+                description: 'Double dose de gourmandise : viande kebab généreuse, légumes grillés, fromage raclette/cheddar fondant, feta, salade, tomates, oignons.',
+                priceSingle: 10.50,
+                priceMenu: 13.00
+            },
+            // Sandwichs & Galettes
+            {
+                id: 'le-dore',
+                menuId: 'le-dore-menu',
+                category: 'sandwichs',
+                badge: 'Croustillant',
+                name: 'Le Doré',
+                description: 'Pain brioché ou artisanal doré, tenders de poulet croustillants, cheddar fondant, salade fraîche, tomates, oignons rouges & sauce au choix.',
+                priceSingle: 9.00,
+                priceMenu: 11.50
+            },
+            {
+                id: 'le-moza',
+                menuId: 'le-moza-menu',
+                category: 'sandwichs',
+                badge: 'Fondant',
+                name: 'Le Moza',
+                description: 'Viande kebab ou poulet mariné, sticks mozzarella fondants, salade, tomates, oignons, légumes grillés & sauce maison.',
+                priceSingle: 9.50,
+                priceMenu: 12.00
+            },
+            {
+                id: 'l-ancien',
+                menuId: 'l-ancien-menu',
+                category: 'sandwichs',
+                badge: 'Classique',
+                name: "L'Ancien",
+                description: 'Le kebab authentique traditionnel : pain kebab toasté, viande grillée à la broche, salade, tomates, oignons & sauce au choix.',
+                priceSingle: 8.50,
+                priceMenu: 11.00
+            },
+            {
+                id: 'galette-kebab',
+                menuId: 'galette-kebab-menu',
+                category: 'sandwichs',
+                badge: 'Galette Dürüm',
+                name: 'Galette Kebab',
+                description: 'Grande galette blé roulée et toastée, viande kebab, crudités fraîches (ou version berlinoise légumes & feta sur demande).',
+                priceSingle: 8.50,
+                priceMenu: 11.00
+            },
+            // Assiettes & Salades
+            {
+                id: 'assiette-berliner',
+                category: 'assiettes',
+                badge: 'Complet',
+                name: 'Assiette Berliner Complète',
+                description: 'Viande kebab grillée, assortiment de légumes grillés, feta, menthe, salade composée, frites croustillantes, pain chaud & sauces maison.',
+                priceSingle: 13.50,
+                priceMenu: null
+            },
+            {
+                id: 'salade-berlin',
+                category: 'assiettes',
+                badge: 'Fraîcheur',
+                name: 'Salade Berliner Feta & Grillades',
+                description: 'Lit de salade croquante, chou rouge, légumes grillés tièdes, dés de feta, menthe fraîche, poulet mariné & vinaigrette citronnée.',
+                priceSingle: 10.50,
+                priceMenu: null
+            },
+            // Accompagnements & Tex-Mex
+            {
+                id: 'frites-maison',
+                category: 'sides',
+                badge: 'Accompagnement',
+                name: 'Barquette de Frites Croustillantes',
+                description: 'Frites dorées et croustillantes servies bien chaudes avec votre sauce au choix.',
+                priceSingle: 3.50,
+                priceMenu: null
+            },
+            {
+                id: 'mozzarella-sticks',
+                category: 'sides',
+                badge: 'Tex-Mex',
+                name: 'Mozzarella Sticks (6 pièces)',
+                description: 'Bâtonnets de mozzarella panés et fondants servis chauds.',
+                priceSingle: 5.00,
+                priceMenu: null
+            },
+            {
+                id: 'tenders-poulet',
+                category: 'sides',
+                badge: 'Tex-Mex',
+                name: 'Tenders de Poulet Croustillants (5 pièces)',
+                description: 'Filets de poulet marinés et panés croustillants.',
+                priceSingle: 6.00,
+                priceMenu: null
+            },
+            // Boissons à 3,00 €
+            {
+                id: 'boisson-coca',
+                category: 'boissons',
+                badge: '33cl Frais',
+                name: 'Coca-Cola / Coca-Cola Zero (33cl)',
+                description: 'Canette 33cl servie bien fraîche.',
+                priceSingle: 3.00,
+                priceMenu: null
+            },
+            {
+                id: 'boisson-icetea',
+                category: 'boissons',
+                badge: '33cl Frais',
+                name: 'Lipton Ice Tea Pêche (33cl)',
+                description: 'Canette 33cl servie bien fraîche.',
+                priceSingle: 3.00,
+                priceMenu: null
+            },
+            {
+                id: 'boisson-oasis',
+                category: 'boissons',
+                badge: '33cl Frais',
+                name: 'Oasis Tropical / Ayran (33cl)',
+                description: 'Boisson fraîche 33cl ou boisson lactée traditionnelle Ayran.',
+                priceSingle: 3.00,
+                priceMenu: null
+            }
+        ];
+
+        // Catalogue plat pour le panier (Seul + Menu)
+        const CATALOG_BY_ID = {};
+        MENU_ITEMS.forEach(item => {
+            CATALOG_BY_ID[item.id] = {
+                id: item.id,
+                name: item.priceMenu ? `${item.name} (Seul)` : item.name,
+                price: item.priceSingle
+            };
+            if (item.priceMenu && item.menuId) {
+                CATALOG_BY_ID[item.menuId] = {
+                    id: item.menuId,
+                    name: `Menu ${item.name} (+ Frites & Boisson)`,
+                    price: item.priceMenu
+                };
+            }
+        });
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function formatPrice(val) {
+            return val.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        // ==================== HORAIRES EN DIRECT (O'BERLINER MÂCON) ====================
+        function updateOpenStatus() {
+            const badge = document.getElementById('live-status-badge');
+            if (!badge) return;
+
+            const now = new Date();
+            // Heure locale Paris / Mâcon
+            const parisTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
+            const day = parisTime.getDay(); // 0 = Dimanche, 1 = Lundi, ..., 6 = Samedi
+            const minutes = parisTime.getHours() * 60 + parisTime.getMinutes();
+
+            let isOpen = false;
+            if (day === 1) {
+                // Lundi : Fermé
+                isOpen = false;
+            } else if (day >= 2 && day <= 4) {
+                // Mardi - Jeudi : 11h30-14h00 et 18h00-22h30
+                isOpen = (minutes >= 690 && minutes < 840) || (minutes >= 1080 && minutes < 1350);
+            } else if (day === 5) {
+                // Vendredi : 11h30-14h00 et 18h00-23h30
+                isOpen = (minutes >= 690 && minutes < 840) || (minutes >= 1080 && minutes < 1410);
+            } else if (day === 6) {
+                // Samedi : 11h30-14h30 et 18h00-23h30
+                isOpen = (minutes >= 690 && minutes < 870) || (minutes >= 1080 && minutes < 1410);
+            } else if (day === 0) {
+                // Dimanche : 18h00-22h30
+                isOpen = (minutes >= 1080 && minutes < 1350);
+            }
+
+            if (isOpen) {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Ouvert actuellement</span>`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/15 text-red-400 border border-red-500/30";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span><span>Fermé actuellement</span>`;
+            }
+        }
+
+        // ==================== RENDU ET FILTRAGE DE LA CARTE ====================
+        function filterMenu(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard text-charcoal transition-all shadow-md shadow-mustard/20";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-anthracite text-zinc-300 hover:text-white border border-white/10 transition-all";
+                }
+            });
+            renderMenu(category);
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            if (!grid) return;
+
+            const filtered = category === 'all'
+                ? MENU_ITEMS
+                : MENU_ITEMS.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="menu-card rounded-3xl bg-anthracite border border-white/10 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-mustard/15 border border-mustard/30 text-mustard text-[11px] font-bold uppercase tracking-wider">
+                                ${item.badge}
+                            </span>
+                            <span class="font-display text-xl font-bold text-white">${formatPrice(item.priceSingle)}</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">${item.name}</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">${item.description}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 space-y-2.5">
+                        ${item.priceMenu ? `
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="addToCart('${item.id}')" class="py-2.5 px-3 rounded-xl bg-charcoal hover:bg-white/10 border border-white/15 text-white font-bold text-xs transition-colors flex flex-col items-center">
+                                    <span>Seul</span>
+                                    <span class="text-mustard font-display text-sm">${formatPrice(item.priceSingle)}</span>
+                                </button>
+                                <button type="button" onclick="addToCart('${item.menuId}')" class="py-2.5 px-3 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-xs transition-colors flex flex-col items-center shadow-md shadow-mustard/15">
+                                    <span>En Menu</span>
+                                    <span class="font-display text-sm">${formatPrice(item.priceMenu)}</span>
+                                </button>
+                            </div>
+                        ` : `
+                            <button type="button" onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-xl bg-mustard hover:bg-mustardHover text-charcoal font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Ajouter • ${formatPrice(item.priceSingle)}</span>
+                            </button>
+                        `}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==================== GESTION DU PANIER CLICK & COLLECT ====================
+        function addToCart(catalogId) {
+            const product = CATALOG_BY_ID[catalogId];
+            if (!product) return;
+
+            document.getElementById('order-confirmation').classList.add('hidden');
+            const existing = cart.find(i => i.id === catalogId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Ajouté : ${product.name}`);
+        }
+
+        function updateItemQty(catalogId, delta) {
+            const idx = cart.findIndex(i => i.id === catalogId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const options = document.getElementById('cart-options');
+            const footer = document.getElementById('cart-footer');
+            const badge = document.getElementById('cart-badge');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            badge.textContent = String(totalQty);
+            totalEl.textContent = formatPrice(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 rounded-2xl bg-charcoal border border-white/10 space-y-3">
+                        <i class="fa-solid fa-bag-shopping text-3xl text-zinc-600"></i>
+                        <p class="font-display text-lg uppercase text-zinc-300">Votre panier est vide</p>
+                        <p class="text-xs text-zinc-400">Sélectionnez vos Berliners, sandwichs ou menus dans la carte pour préparer votre commande.</p>
+                    </div>
+                `;
+                options.classList.add('hidden');
+                footer.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="p-3.5 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-white truncate">${item.name}</p>
+                            <p class="text-xs text-mustard font-semibold">${formatPrice(item.price)} / unité</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="updateItemQty('${item.id}', -1)" aria-label="Retirer" class="w-7 h-7 rounded-lg bg-anthracite hover:bg-white/10 border border-white/15 text-white text-xs font-bold">-</button>
+                            <span class="w-5 text-center text-sm font-bold text-white">${item.qty}</span>
+                            <button type="button" onclick="updateItemQty('${item.id}', 1)" aria-label="Ajouter" class="w-7 h-7 rounded-lg bg-mustard text-charcoal text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                options.classList.remove('hidden');
+                footer.classList.remove('hidden');
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function resetOrderConfirmation() {
+            document.getElementById('order-confirmation').classList.add('hidden');
+            updateCartUI();
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+
+            const sauce = document.getElementById('cart-sauce').value;
+            const mode = document.getElementById('cart-mode').value;
+            const pickupTime = document.getElementById('cart-pickup-time').value;
+            const pickupRefInput = document.getElementById('cart-pickup-ref');
+            const pickupRef = pickupRefInput && pickupRefInput.value.trim()
+                ? pickupRefInput.value.trim()
+                : 'Anonyme (numéro de ticket uniquement)';
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const randomNum = Math.floor(100 + Math.random() * 899);
+
+            const itemsListHtml = cart.map(i => `
+                <div class="flex justify-between">
+                    <span>${i.qty}x ${i.name}</span>
+                    <span class="font-semibold text-white">${formatPrice(i.price * i.qty)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-items-container').innerHTML = '';
+            document.getElementById('cart-options').classList.add('hidden');
+            document.getElementById('cart-footer').classList.add('hidden');
+
+            document.getElementById('order-number').textContent = `#BER-${randomNum}`;
+            document.getElementById('order-receipt-details').innerHTML = `
+                <div class="border-b border-white/10 pb-2 mb-2 space-y-1">
+                    ${itemsListHtml}
+                </div>
+                <p><span class="text-zinc-400">Sauce offerte :</span> <strong class="text-white">${escapeHtml(sauce)}</strong></p>
+                <p><span class="text-zinc-400">Mode :</span> <strong class="text-white">${escapeHtml(mode)}</strong></p>
+                <p><span class="text-zinc-400">Créneau :</span> <strong class="text-white">${escapeHtml(pickupTime)}</strong></p>
+                <p><span class="text-zinc-400">Repère retrait :</span> <strong class="text-white">${escapeHtml(pickupRef)}</strong></p>
+                <div class="pt-2 border-t border-white/10 flex justify-between text-sm font-bold text-mustard">
+                    <span>Total à régler sur place :</span>
+                    <span>${formatPrice(total)}</span>
+                </div>
+            `;
+            document.getElementById('order-confirmation').classList.remove('hidden');
+
+            if (pickupRefInput) pickupRefInput.value = '';
+            cart = [];
+            document.getElementById('cart-badge').textContent = '0';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ==================== GESTION RGPD & COOKIES ====================
+        const COOKIE_CONSENT_KEY = 'oberliner_macon_rgpd_consent_v1';
+
+        function getCookieConsent() {
+            try {
+                const raw = localStorage.getItem(COOKIE_CONSENT_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveCookieConsent(analytics, external) {
+            const payload = {
+                necessary: true,
+                analytics: Boolean(analytics),
+                external: Boolean(external),
+                updatedAt: new Date().toISOString()
+            };
+            try {
+                localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(payload));
+            } catch (e) {
+                // Ignorer si le stockage local est bloqué
+            }
+            document.getElementById('cookie-banner').classList.add('hidden');
+            toggleCookiePreferencesModal(false);
+        }
+
+        function acceptAllCookies() {
+            saveCookieConsent(true, true);
+            showToast("Tous les cookies ont été acceptés.");
+        }
+
+        function refuseAllCookies() {
+            saveCookieConsent(false, false);
+            showToast("Cookies non essentiels refusés. Seuls les traceurs essentiels sont actifs.");
+        }
+
+        function saveCustomCookiePreferences() {
+            const analyticsChecked = document.getElementById('pref-analytics').checked;
+            const externalChecked = document.getElementById('pref-external').checked;
+            saveCookieConsent(analyticsChecked, externalChecked);
+            showToast("Vos préférences de cookies ont été enregistrées.");
+        }
+
+        function openCookieBanner() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.remove('hidden');
+        }
+
+        function toggleCookiePreferencesModal(open) {
+            const modal = document.getElementById('cookie-preferences-modal');
+            const current = getCookieConsent();
+            // Aucune case non essentielle précochée par défaut
+            document.getElementById('pref-analytics').checked = current ? Boolean(current.analytics) : false;
+            document.getElementById('pref-external').checked = current ? Boolean(current.external) : false;
+
+            if (open) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function openLegalModal(tab = 'confidentialite') {
+            const modal = document.getElementById('legal-modal');
+            switchLegalTab(tab);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function switchLegalTab(tab) {
+            const tabConf = document.getElementById('tab-confidentialite');
+            const tabMentions = document.getElementById('tab-mentions');
+            const content = document.getElementById('legal-content');
+
+            if (tab === 'mentions') {
+                tabMentions.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-mustard text-charcoal";
+                tabConf.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-anthracite text-zinc-300 hover:text-white border border-white/10";
+                content.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="font-display text-2xl font-bold uppercase text-white">Mentions Légales — O'Berliner Mâcon</h3>
+                        <p><strong class="text-white">Établissement / Responsable de traitement :</strong> O'Berliner (Restauration rapide — Kebab à l'allemande), situé au <strong class="text-white">26 Rue des Chantiers, 71000 Mâcon, France</strong>.</p>
+                        <p><strong class="text-white">Téléphone :</strong> <a href="tel:+33385382455" class="text-mustard hover:underline">03 85 38 24 55</a></p>
+                        <p><strong class="text-white">Réputation publique :</strong> Note moyenne de 4,9/5 sur 200 avis Google ; budget indicatif 10–20 € par personne.</p>
+                        <p><strong class="text-white">Services proposés :</strong> Repas sur place, service de drive / Click & Collect, et livraison sans contact (notamment via Uber Eats).</p>
+                        <p><strong class="text-white">Propriété intellectuelle :</strong> Les textes, présentations de la carte, éléments graphiques et identité visuelle liés à ce site sont protégés. Toute reproduction non autorisée est interdite.</p>
+                    </div>
+                `;
+            } else {
+                tabConf.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-mustard text-charcoal";
+                tabMentions.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors bg-anthracite text-zinc-300 hover:text-white border border-white/10";
+                content.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <h3 class="font-display text-2xl font-bold uppercase text-white">Politique de Confidentialité & Protection des Données (RGPD)</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Conforme au Règlement Général sur la Protection des Données (UE 2016/679) et à la loi Informatique et Libertés.</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h4 class="font-bold text-mustard uppercase text-xs tracking-wider">1. Responsable de traitement</h4>
+                            <p>Le responsable du traitement des données est <strong class="text-white">O'Berliner</strong>, domicilié au <strong class="text-white">26 Rue des Chantiers, 71000 Mâcon</strong> (Téléphone : <a href="tel:+33385382455" class="text-mustard underline">03 85 38 24 55</a>).</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h4 class="font-bold text-mustard uppercase text-xs tracking-wider">2. Données collectées, finalités et bases légales (Minimisation)</h4>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong class="text-white">Formulaire de contact / commandes groupées :</strong> uniquement l'identifiant choisi (prénom/nom/pseudo), le moyen de réponse indiqué (téléphone ou e-mail), l'objet et le message. Finalité : répondre à votre demande. Base légale : <strong class="text-white">consentement explicite</strong> (case à cocher non précochée) et/ou <strong class="text-white">intérêt légitime</strong> à répondre à une prise de contact.</li>
+                                <li><strong class="text-white">Panier Click & Collect :</strong> les articles sélectionnés, le choix de sauce, le mode de retrait et le créneau sont traités localement pour générer votre ticket récapitulatif. Le champ repère de retrait est facultatif. Base légale : <strong class="text-white">exécution de mesures précontractuelles / service demandé</strong>.</li>
+                                <li><strong class="text-white">Absence de revente ou publicité non consentie :</strong> O'Berliner Mâcon ne vend, ne loue et ne cède jamais vos données à des courtiers de données, et n'active aucun traceur publicitaire sans votre consentement préalable.</li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h4 class="font-bold text-mustard uppercase text-xs tracking-wider">3. Durée de conservation</h4>
+                            <p>Les demandes envoyées via le formulaire de contact sont conservées uniquement pendant le temps strictement nécessaire au traitement de l'échange (au maximum <strong class="text-white">12 mois</strong> après le dernier contact). Vos choix de cookies sont conservés pendant <strong class="text-white">6 mois</strong> maximum, et vous pouvez les modifier à tout moment via le lien <em>Gérer mes cookies</em> en pied de page.</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h4 class="font-bold text-mustard uppercase text-xs tracking-wider">4. Vos droits RGPD & Réclamation auprès de la CNIL</h4>
+                            <p>Vous disposez à tout moment des droits d'<strong class="text-white">accès</strong>, de <strong class="text-white">rectification</strong>, d'<strong class="text-white">effacement</strong> (« droit à l'oubli »), de <strong class="text-white">limitation</strong> du traitement, d'<strong class="text-white">opposition</strong> et de <strong class="text-white">portabilité</strong> de vos données.</p>
+                            <p>Pour exercer vos droits, contactez-nous par téléphone au <a href="tel:+33385382455" class="text-mustard underline">03 85 38 24 55</a>, par courrier au <strong class="text-white">26 Rue des Chantiers, 71000 Mâcon</strong>, ou via le formulaire de contact (objet <em>Exercice de mes droits RGPD</em>).</p>
+                            <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous avez le droit d'introduire une réclamation auprès de la <strong class="text-white">CNIL</strong> (Commission Nationale de l'Informatique et des Libertés — <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-mustard underline">www.cnil.fr</a>, 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07).</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== NOTIFICATIONS TOAST & FORMULAIRE ====================
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const consentBox = document.getElementById('contact-rgpd-consent');
+            if (!consentBox || !consentBox.checked) {
+                showToast("Veuillez cocher la case de consentement RGPD avant l'envoi.");
+                return;
+            }
+            const feedback = document.getElementById('contact-feedback');
+            feedback.classList.remove('hidden');
+            e.target.reset();
+            consentBox.checked = false;
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Initialisation complète au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            updateOpenStatus();
+            renderMenu('all');
+            updateCartUI();
+
+            const savedConsent = getCookieConsent();
+            if (!savedConsent) {
+                document.getElementById('cookie-banner').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
